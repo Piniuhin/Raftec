@@ -1,0 +1,122 @@
+/*=============== PRIVACY PAGE ===============*/
+
+/* Фикс — чтобы backdrop-filter хедера работал на странице privacy */
+.privacy-main {
+  position: relative;
+  z-index: 0;
+}
+
+.header {
+  z-index: 999;
+  transform: translateZ(0); /* принудительно выносим хедер на отдельный слой */
+}
+
+.privacy-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.privacy-back:hover {
+  color: var(--primary-color);
+}
+
+.privacy-back i {
+  font-size: 16px;
+}
+
+.privacy-main {
+  padding-top: 100px;
+  padding-bottom: 60px;
+  min-height: 100vh;
+  background-color: var(--light-color); /**/
+}
+
+.privacy-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.privacy-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.privacy-section {
+  margin-bottom: 36px;
+}
+
+.privacy-section h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark-color);
+  margin-bottom: 12px;
+}
+
+.privacy-section h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark-color);
+  margin: 16px 0 8px;
+}
+
+.privacy-section p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.privacy-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy-section ul li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--secondary-color);
+  padding-left: 20px;
+  position: relative;
+}
+
+/* Точка перед каждым пунктом списка */
+.privacy-section ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+}
+
+/*--- Тёмная тема ---*/
+body.dark-theme .privacy-main {
+  background-color: var(--catalog-bg-elevated);
+}
+
+body.dark-theme .privacy-section h2,
+body.dark-theme .privacy-section h3 {
+  color: var(--light-color);
+}
+
+body.dark-theme .privacy-section p,
+body.dark-theme .privacy-section ul li {
+  color: #94a3b8;
+}
